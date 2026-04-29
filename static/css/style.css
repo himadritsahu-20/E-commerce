@@ -1,0 +1,251 @@
+/* ==========================================================================
+   H&H Luxury Hotel Booking - Complete Stylesheet
+   ========================================================================== */
+
+/* ROOT VARIABLES */
+:root { 
+    --primary-gold: #D4AF37; 
+    --dark-bg: #0f0f0f; 
+    --accent-blue: #1e3a8a;
+    --glass-bg: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.1);
+}
+
+/* RESET & BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: linear-gradient(135deg, var(--dark-bg), #1a1a1a);
+    color: white; 
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(15,15,15,0.95) !important;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   HERO SECTION - INDEX
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+        url('https://images.unsplash.com/photo-1578683015141-7384e3589c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(212,175,55,0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) skewX(-15deg); }
+    100% { transform: translateX(100%) skewX(-15deg); }
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    height: 1.2em;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid var(--primary-gold);
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--primary-gold); }
+}
+
+/* SKILL TAGS - 3D HOVER */
+.skill-tag {
+    background: linear-gradient(45deg, var(--primary-gold), #f1c40f);
+    color: #000;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.skill-tag:hover {
+    transform: translateZ(20px) rotateX(10deg) rotateY(10deg);
+    box-shadow: 
+        0 20px 40px rgba(212,175,55,0.4),
+        0 0 30px rgba(212,175,55,0.3);
+}
+
+/* ==========================================================================
+   HOTEL CARDS - ENHANCED
+   ========================================================================== */
+.hotel-card {
+    border: none;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.hotel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+}
+
+.hotel-card:hover::before { left: 100%; }
+
+.hotel-card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(212,175,55,0.3);
+    border-color: var(--primary-gold);
+}
+
+/* 🖼️ Hotel Images */
+.hotel-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.hotel-card:hover .hotel-image {
+    transform: scale(1.05);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* 📊 Rating Badge */
+.rating-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.rating-badge {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,184,148,0.4);
+    backdrop-filter: blur(10px);
+}
+
+/* 📈 Stats Row */
+.stats-row {
+    display: flex;
+    justify-content: space-around;
+    margin: 15px 0;
+}   
+
+.availability-live {
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(0,184,148,0.7); }
+    70% { box-shadow: 0 0 0 30px rgba(0,184,148,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,184,148,0); }
+}
+
+.stat-number-large {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary-gold);
+    line-height: 1;
+}
+
+.price-large {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+.booking-panel {
+    top: 100px;
+}
+
+.book-now-btn {
+    background: linear-gradient(45deg, var(--primary-gold), #f1c40f);
+    border: none;
+    font-size: 1.1rem;
+    padding: 18px 30px;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(212,175,55,0.4);
+}
+
+.review-card {
+    background: rgba(255,255,255,0.03);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.review-card.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.review-stars {
+    color: #ffd700;
+}
+
+.trust-badges {
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.amenity-item {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.amenity-item:hover {
+    background: rgba(212,175,55,0.1);
+    transform: translateX(10px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .booking-panel { position: static !important; margin-top: 2rem; }
+    .hero-detail { height: 50vh; }
+}

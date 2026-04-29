@@ -1,0 +1,11 @@
+<form method="get" action="/services">
+    <input type="number" step="0.01" name="min_price" placeholder="Min Price" value="{{ request.args.get('min_price', '') }}">
+    <input type="number" step="0.01" name="max_price" placeholder="Max Price" value="{{ request.args.get('max_price', '') }}">
+    <button type="submit">Filter</button>
+</form>
+
+<ul>
+{% for service in services %}
+    <li>{{ service.name }} - ${{ service.price }}</li>
+{% endfor %}
+</ul>

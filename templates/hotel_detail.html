@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ hotel.name }} - H&H Luxury Hotels</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="/">
+                <i class="fas fa-crown text-warning me-2"></i>H&H Luxury
+            </a>
+            <a href="/" class="btn btn-outline-warning ms-auto">← Back to Collection</a>
+        </div>
+    </nav>
+
+    <!-- Hero Image Section -->
+    <section class="hero-detail position-relative overflow-hidden">
+        <div class="hero-image" style="background-image: url('{{ hotel.image }}');"></div>
+        <div class="hero-overlay">
+            <div class="container position-relative z-3">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h1 class="hero-title-detail mb-3">{{ hotel.name }}</h1>
+                        <div class="star-rating-large mb-4">
+                            {% for i in range(hotel.stars) %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% endfor %}
+                            <span class="ms-3 badge rating-badge fs-5">
+                                ⭐ {{ hotel.stats.rating }}/5 ({{ "{:,}".format(hotel.stats.reviews) }} reviews)
+                            </span>
+                        </div>
+                        <div class="location-info mb-4">
+                            <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                            <span>{{ hotel.city }}, {{ hotel.country }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- 🛏️ Live Availability -->
+                <div class="card glass-card mb-5 availability-live">
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="mb-0"><i class="fas fa-circle text-success me-2"></i>LIVE AVAILABILITY</h2>
+                            <div class="live-indicator">
+                                <span class="badge bg-success fs-6 px-4 py-2">Updated 2s ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="row text-center">
+                            <div class="col-md-3 mb-4">
+                                <div class="stat-number-large">{{ availability.available_rooms }}</div>
+                                <small class="opacity-75">Rooms Available</small>
+                            </div>
+                            <div class="col-md-3 mb-4">
+                                <div class="stat-number-large">{{ availability.occupancy }}%</div>
+                                <small class="opacity-75">Occupancy</small>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="price-large text-warning">${{ "%.0f"|format(availability.price_total) }}</div>
+                                <small class="opacity-75">Total ({{ nights }} Nights)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🏛️ Hotel Features -->
+                <div class="features-section mb-5">
+                    <h3 class="mb-4"><i class="fas fa-gem me-2 text-warning"></i>Exclusive Amenities</h3>
+                    <div class="row g-3">
+                        {% for amenity in hotel.amenities %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="amenity-item p-4 border-start border-warning border-4 bg-dark rounded-3">
+                                <i class="fas fa-{{ 'check-circle' if loop.index == 1 else 'star' }} text-warning me-3 fs-4"></i>
+                                <span>{{ amenity }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 🗺️ Interactive Map -->
+                <div class="map-section mb-5">
+                    <h3 class="mb-4"><i class="fas fa-map-marked-alt me-2 text-warning"></i>Exact Location</h3>
+                    {{ map_html|safe }}
+                </div>
+            </div>
+
+            <!-- Booking Sidebar -->
+            <div class="col-lg-4">
+                <!-- Book Now Form -->
+                <div class="card glass-card sticky-top booking-panel">
+                    <div class="card-body p-5">
+                        <h4 class="text-warning mb-4"><i class="fas fa-calendar-check me-2"></i>Secure Your Stay</h4>
+                        
+                        <form id="bookingForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Check-in</label>
+                                <input type="date" class="form-control form-control-lg" id="checkin" 
+                                       value="{{ checkin_date }}">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Check-out</label>
+                                <input type="date" class="form-control form-control-lg" id="checkout" 
+                                       value="{{ checkout_date }}">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Guests</label>
+                                <select class="form-select form-select-lg" id="guests">
+                                    <option>1 Guest</option>
+                                    <option>2 Guests</option>
+                                    <option>3 Guests</option>
+                                    <option>4+ Guests</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <div class="price-display text-warning fs-2 fw-bold text-center py-3 bg-dark rounded-3">
+                                    ${{ "%.0f"|format(availability.price_total) }} Total
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold shadow-lg book-now-btn">
+                                <i class="fas fa-lock me-2"></i>Book Now - Secure Instantly
+                            </button>
+                        </form>
+                        
+                        <!-- Trust Badges -->
+                        <div class="trust-badges mt-4 pt-4 border-top">
+                            <div class="row text-center g-3">
+                                <div class="col-4">
+                                    <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                                    <div>Secure</div>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-undo fa-2x text-primary mb-2"></i>
+                                    <div>Free Cancel</div>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                                    <div>Instant Confirm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card glass-card mt-4">
+                    <div class="card-body text-center p-4">
+                        <div class="stat-number mb-2">{{ "{:,}".format(hotel.stats.likes) }}</div>
+                        <small class="opacity-75">Total Guest Likes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 💬 Full Reviews Section -->
+        <div class="reviews-section mt-5">
+            <div class="card glass-card">
+                <div class="card-body p-5">
+                    <div class="d-flex justify-content-between align-items-center mb-5">
+                        <h2 class="mb-0"><i class="fas fa-comments me-2 text-warning"></i>Guest Reviews</h2>
+                        <div class="rating-summary">
+                            <span class="badge rating-badge fs-4 px-4 py-3">
+                                ⭐ {{ hotel.stats.rating }}/5
+                            </span>
+                            <small class="ms-3 opacity-75">Based on {{ "{:,}".format(hotel.stats.reviews) }} reviews</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        {% for review in hotel.reviews %}
+                        <div class="col-lg-6">
+                            <div class="review-card p-4 hover-lift">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <div class="review-stars mb-2">
+                                            {% for i in range(review.rating|int) %}
+                                                <i class="fas fa-star"></i>
+                                            {% endfor %}
+                                        </div>
+                                        <h6 class="fw-bold text-warning mb-1">{{ review.user }}</h6>
+                                        <small class="opacity-75">{{ review.date or 'Verified Guest' }}</small>
+                                    </div>
+                                    <span class="badge bg-light text-dark px-3 py-2">{{ review.rating }}/5</span>
+                                </div>
+                                <p class="review-text opacity-90">{{ review.comment }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollTrigger/1.0.0/ScrollTrigger.min.js"></script>
+    <script src="{{ url_for('static', filename='js/hotel-detail.js') }}"></script>
+</body>
+</html>
